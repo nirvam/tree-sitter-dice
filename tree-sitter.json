@@ -1,0 +1,43 @@
+{
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
+  "grammars": [
+    {
+      "name": "dice",
+      "camelcase": "Dice",
+      "title": "Dice Expression",
+      "scope": "source.dice",
+      "file-types": [
+        "dice"
+      ],
+      "injection-regex": "^dice$",
+      "class-name": "TreeSitterDice"
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "MIT",
+    "description": "Dice grammar for tree-sitter",
+    "authors": [
+      {
+        "name": "Marvin Zhang",
+        "email": "marvin.beeblebrox@gmail.com"
+      },
+      {
+        "name": "Google Gemini CLI",
+        "email": "gemini-cli@google.com"
+      }
+    ],
+    "links": {
+      "repository": "https://github.com/nirvam/tree-sitter-dice"
+    }
+  },
+  "bindings": {
+    "c": true,
+    "go": true,
+    "node": true,
+    "python": true,
+    "rust": true,
+    "swift": true,
+    "zig": false
+  }
+}

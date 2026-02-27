@@ -1,0 +1,79 @@
+==================
+Basic Roll
+==================
+1d20
+---
+(expression
+  (primary_expression
+    (dice
+      count: (integer)
+      sides: (integer))))
+
+==================
+With Whitespace
+==================
+ 2 d 6  +  5 
+---
+(expression
+  (binary_expression
+    left: (expression
+      (primary_expression
+        (dice
+          count: (integer)
+          sides: (integer))))
+    operator: "+"
+    right: (expression
+      (primary_expression
+        (integer)))))
+
+==================
+Exploding Dice with Keep High
+==================
+4d10!^2
+---
+(expression
+  (primary_expression
+    (dice
+      count: (integer)
+      sides: (integer)
+      modifier: (modifier
+        type: "^"
+        count: (integer))
+      explode: "!")))
+
+==================
+Fudge Dice
+==================
+4df
+---
+(expression
+  (primary_expression
+    (dice
+      count: (integer)
+      sides: (integer))))
+
+==================
+Nested Expressions
+==================
+(1d4 + 2) * 3
+---
+(expression
+  (binary_expression
+    left: (expression
+      (primary_expression
+        (parenthesized_expression
+          (expression
+            (binary_expression
+              left: (expression
+                (primary_expression
+                  (dice
+                    count: (integer)
+                    sides: (integer))))
+              operator: "+"
+              right: (expression
+                (primary_expression
+                  (integer))))))))
+    operator: "*"
+    right: (expression
+      (primary_expression
+        (integer)))))
